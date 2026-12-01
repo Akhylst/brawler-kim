@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brawler Kim?</title>
+<meta name="theme-color" content="#1b2a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--mavi:#1b2a6b;--mavi2:#2d48b8;--sari:#ffcf26;--yesil:#3ccf4e;--kirmizi:#e8414b;--kart:#22348a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#fff;
+ background:radial-gradient(circle at 50% -10%,#3a5bd9 0,var(--mavi) 55%,#0f1640 100%) fixed}
+.sayfa{max-width:620px;margin:0 auto;padding:16px 10px 60px}
+h1{font-family:'Lilita One',sans-serif;font-weight:400;text-align:center;font-size:44px;margin:8px 0 2px;
+ color:var(--sari);-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 4px 0 #000;letter-spacing:1px;transform:rotate(-2deg)}
+.alt{text-align:center;opacity:.85;margin:0 0 14px;font-weight:600}
+.modlar{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.modlar button,.dugme{font-family:'Lilita One',sans-serif;font-size:17px;border:3px solid #000;border-radius:12px;padding:7px 16px;
+ cursor:pointer;background:#fff;color:#111;box-shadow:0 4px 0 #000;transition:transform .08s}
+.modlar button.secili{background:var(--sari)}
+.modlar button:active,.dugme:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.kutu{background:var(--kart);border:3px solid #000;border-radius:16px;padding:14px;box-shadow:0 5px 0 #000;margin-bottom:14px}
+.ara{position:relative}
+#giris{width:100%;font:800 18px Nunito,sans-serif;padding:12px 14px;border:3px solid #000;border-radius:12px;outline:none}
+#oneri{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;color:#111;border:3px solid #000;border-radius:12px;
+ max-height:260px;overflow-y:auto;overscroll-behavior:contain;z-index:5;display:none}
+#oneri div{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;font-weight:800}
+#oneri div:hover,#oneri div.aktif{background:#ffe98a}
+.av{flex:none;width:34px;height:34px;border-radius:9px;border:2px solid #000;display:grid;place-items:center;
+ font-family:'Lilita One',sans-serif;font-size:14px;color:#fff;-webkit-text-stroke:.6px #000;paint-order:stroke fill}
+.bilgi{text-align:center;font-weight:800;margin:10px 0 0;min-height:22px}
+.tablo{overflow-x:auto}
+.satir{display:grid;grid-template-columns:repeat(7,minmax(54px,1fr));gap:5px;margin-bottom:5px;min-width:410px}
+.baslik div{font-family:'Lilita One',sans-serif;font-size:13px;text-align:center;border-bottom:3px solid #fff;padding-bottom:3px;opacity:.9}
+.hucre{aspect-ratio:1;border:2px solid #000;border-radius:10px;display:grid;place-items:center;text-align:center;
+ font-weight:800;font-size:12px;line-height:1.1;padding:3px;position:relative;overflow:hidden;
+ animation:cevir .5s both;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.hucre.ad{font-family:'Lilita One',sans-serif;font-size:13px;font-weight:400;-webkit-text-stroke:.5px #000;paint-order:stroke fill}
+.dogru{background:var(--yesil)}.yanlis{background:var(--kirmizi)}
+.ok{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;opacity:.28;pointer-events:none}
+@keyframes cevir{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+/* telefonda 7 sütun sığmıyor: ad satırın üstünde şerit, altında 6 ipucu */
+@media (max-width:520px){
+ .satir{grid-template-columns:repeat(6,minmax(0,1fr));min-width:0;gap:4px;margin-bottom:9px}
+ .baslik div:first-child{display:none}
+ .baslik div{font-size:12px}
+ .hucre.ad{grid-column:1/-1;aspect-ratio:auto;padding:4px 10px;justify-items:start;font-size:16px}
+ .hucre{font-size:10.5px;letter-spacing:-.5px;padding:2px;overflow-wrap:anywhere}
+}
+.kazandi{text-align:center}
+.kazandi h2{font-family:'Lilita One',sans-serif;font-weight:400;font-size:30px;margin:4px 0;color:var(--sari);-webkit-text-stroke:1.5px #000;paint-order:stroke fill}
+.istat{display:flex;justify-content:center;gap:18px;margin:10px 0}
+.istat b{display:block;font-family:'Lilita One',sans-serif;font-size:26px;font-weight:400}
+.istat span{font-size:12px;opacity:.8}
+.renkler{display:flex;gap:12px;justify-content:center;font-size:13px;font-weight:700;opacity:.9;flex-wrap:wrap}
+.renkler i{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid #000;vertical-align:-2px;margin-right:4px}
+.ev{display:block;width:max-content;margin:0 auto 4px;color:#fff;font-weight:800;text-decoration:none;opacity:.8;font-size:14px}
+.konfeti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:dus linear forwards;z-index:9}
+@keyframes dus{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <a class="ev" href="/">🏠 Bizim Oyunlar</a>
+  <h1>BRAWLER KİM?</h1>
+  <p class="alt">Gizli brawler'ı bul. Her tahmin ipucu verir!</p>
+  <div class="modlar">
+    <button data-mod="gunluk">📅 Günün Brawler'ı</button>
+    <button data-mod="sinirsiz">♾️ Sınırsız</button>
+  </div>
+  <div class="kutu" id="tahminKutu">
+    <div class="ara">
+      <input id="giris" placeholder="Brawler adı yaz…" autocomplete="off" spellcheck="false">
+      <div id="oneri"></div>
+    </div>
+    <p class="bilgi" id="bilgi"></p>
+  </div>
+  <div class="kutu kazandi" id="sonuc" hidden></div>
+  <div class="tablo">
+    <div class="satir baslik"><div>Brawler</div><div>Nadirlik</div><div>Sınıf</div><div>Can</div><div>Menzil</div><div>Hız</div><div>Çıkış</div></div>
+    <div id="satirlar"></div>
+  </div>
+  <p class="renkler"><span><i style="background:var(--yesil)"></i>Doğru</span><span><i style="background:var(--kirmizi)"></i>Yanlış</span><span>⬆️ daha yüksek · ⬇️ daha düşük</span></p>
+</div>
+<script>
+const B = [{"ad": "8-Bit", "nadir": "Super Rare", "sinif": "Damage Dealer", "can": 5200, "menzil": "Very Long", "hiz": "Very Slow", "yil": 2019}, {"ad": "Alli", "nadir": "Mythic", "sinif": "Assassin", "can": 3900, "menzil": "Short", "hiz": "Fast", "yil": 2025}, {"ad": "Amber", "nadir": "Legendary", "sinif": "Controller", "can": 3400, "menzil": "Long", "hiz": "Normal", "yil": 2020}, {"ad": "Angelo", "nadir": "Epic", "sinif": "Marksman", "can": 3100, "menzil": "Very Long", "hiz": "Very Fast", "yil": 2024}, {"ad": "Ash", "nadir": "Epic", "sinif": "Tank", "can": 5900, "menzil": "Normal", "hiz": "Normal", "yil": 2021}, {"ad": "Barley", "nadir": "Rare", "sinif": "Artillery", "can": 2700, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "Bea", "nadir": "Epic", "sinif": "Marksman", "can": 2800, "menzil": "Very Long", "hiz": "Normal", "yil": 2019}, {"ad": "Belle", "nadir": "Epic", "sinif": "Marksman", "can": 2900, "menzil": "Very Long", "hiz": "Normal", "yil": 2021}, {"ad": "Berry", "nadir": "Epic", "sinif": "Support", "can": 2600, "menzil": "Normal", "hiz": "Normal", "yil": 2024}, {"ad": "Bibi", "nadir": "Epic", "sinif": "Tank", "can": 5000, "menzil": "Short", "hiz": "Very Fast", "yil": 2019}, {"ad": "Bo", "nadir": "Epic", "sinif": "Controller", "can": 3800, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "Bolt", "nadir": "Epic", "sinif": "Tank", "can": 5000, "menzil": "Short", "hiz": "Very Slow", "yil": 2026}, {"ad": "Bonnie", "nadir": "Epic", "sinif": "Marksman", "can": 5000, "menzil": "Long", "hiz": "Slow", "yil": 2022}, {"ad": "Brock", "nadir": "Rare", "sinif": "Marksman", "can": 3000, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "Bull", "nadir": "Rare", "sinif": "Tank", "can": 5000, "menzil": "Normal", "hiz": "Fast", "yil": 2017}, {"ad": "Buster", "nadir": "Mythic", "sinif": "Tank", "can": 5000, "menzil": "Normal", "hiz": "Fast", "yil": 2022}, {"ad": "Buzz", "nadir": "Mythic", "sinif": "Assassin", "can": 5000, "menzil": "Short", "hiz": "Fast", "yil": 2021}, {"ad": "Byron", "nadir": "Mythic", "sinif": "Support", "can": 2600, "menzil": "Very Long", "hiz": "Normal", "yil": 2020}, {"ad": "Carl", "nadir": "Super Rare", "sinif": "Damage Dealer", "can": 4200, "menzil": "Long", "hiz": "Normal", "yil": 2019}, {"ad": "Charlie", "nadir": "Mythic", "sinif": "Controller", "can": 3700, "menzil": "Long", "hiz": "Normal", "yil": 2023}, {"ad": "Chester", "nadir": "Legendary", "sinif": "Damage Dealer", "can": 3800, "menzil": "Long", "hiz": "Fast", "yil": 2022}, {"ad": "Chuck", "nadir": "Mythic", "sinif": "Controller", "can": 4400, "menzil": "Normal", "hiz": "Fast", "yil": 2023}, {"ad": "Clancy", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3800, "menzil": "Long", "hiz": "Normal", "yil": 2024}, {"ad": "Colette", "nadir": "Epic", "sinif": "Damage Dealer", "can": 3600, "menzil": "Long", "hiz": "Normal", "yil": 2020}, {"ad": "Colt", "nadir": "Rare", "sinif": "Damage Dealer", "can": 3100, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "Cordelius", "nadir": "Legendary", "sinif": "Assassin", "can": 3500, "menzil": "Normal", "hiz": "Very Fast", "yil": 2023}, {"ad": "Cosmo", "nadir": "Mythic", "sinif": "Controller", "can": 3600, "menzil": "Long", "hiz": "Normal", "yil": 2026}, {"ad": "Crow", "nadir": "Legendary", "sinif": "Assassin", "can": 2800, "menzil": "Long", "hiz": "Very Fast", "yil": 2017}, {"ad": "Damian", "nadir": "Mythic", "sinif": "Tank", "can": 5600, "menzil": "Short", "hiz": "Fast", "yil": 2026}, {"ad": "Darryl", "nadir": "Super Rare", "sinif": "Tank", "can": 5500, "menzil": "Normal", "hiz": "Fast", "yil": 2017}, {"ad": "Doug", "nadir": "Mythic", "sinif": "Support", "can": 5200, "menzil": "Short", "hiz": "Fast", "yil": 2023}, {"ad": "Draco", "nadir": "Legendary", "sinif": "Tank", "can": 5600, "menzil": "Normal", "hiz": "Normal", "yil": 2024}, {"ad": "Dynamike", "nadir": "Super Rare", "sinif": "Artillery", "can": 3000, "menzil": "Long", "hiz": "Fast", "yil": 2017}, {"ad": "Edgar", "nadir": "Epic", "sinif": "Assassin", "can": 3700, "menzil": "Short", "hiz": "Very Fast", "yil": 2020}, {"ad": "El Primo", "nadir": "Rare", "sinif": "Tank", "can": 6500, "menzil": "Short", "hiz": "Fast", "yil": 2017}, {"ad": "Emz", "nadir": "Epic", "sinif": "Controller", "can": 3900, "menzil": "Normal", "hiz": "Normal", "yil": 2019}, {"ad": "Eve", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3100, "menzil": "Very Long", "hiz": "Normal", "yil": 2022}, {"ad": "Fang", "nadir": "Mythic", "sinif": "Assassin", "can": 4800, "menzil": "Short", "hiz": "Fast", "yil": 2022}, {"ad": "Finx", "nadir": "Mythic", "sinif": "Controller", "can": 3700, "menzil": "Long", "hiz": "Fast", "yil": 2025}, {"ad": "Frank", "nadir": "Epic", "sinif": "Tank", "can": 6800, "menzil": "Normal", "hiz": "Fast", "yil": 2018}, {"ad": "Gale", "nadir": "Epic", "sinif": "Controller", "can": 4000, "menzil": "Long", "hiz": "Normal", "yil": 2020}, {"ad": "Gene", "nadir": "Mythic", "sinif": "Controller", "can": 3800, "menzil": "Normal", "hiz": "Normal", "yil": 2019}, {"ad": "Gigi", "nadir": "Mythic", "sinif": "Assassin", "can": 4100, "menzil": "Short", "hiz": "Very Fast", "yil": 2025}, {"ad": "Glowy", "nadir": "Mythic", "sinif": "Support", "can": 3900, "menzil": "Normal", "hiz": "Fast", "yil": 2026}, {"ad": "Gray", "nadir": "Mythic", "sinif": "Support", "can": 3400, "menzil": "Long", "hiz": "Normal", "yil": 2022}, {"ad": "Griff", "nadir": "Epic", "sinif": "Controller", "can": 3700, "menzil": "Long", "hiz": "Normal", "yil": 2021}, {"ad": "Grom", "nadir": "Epic", "sinif": "Artillery", "can": 3000, "menzil": "Long", "hiz": "Normal", "yil": 2021}, {"ad": "Gus", "nadir": "Super Rare", "sinif": "Support", "can": 3300, "menzil": "Very Long", "hiz": "Normal", "yil": 2022}, {"ad": "Hank", "nadir": "Epic", "sinif": "Tank", "can": 6000, "menzil": "Short", "hiz": "Normal", "yil": 2023}, {"ad": "Jacky", "nadir": "Super Rare", "sinif": "Tank", "can": 5200, "menzil": "Short", "hiz": "Fast", "yil": 2020}, {"ad": "Jae-yong", "nadir": "Mythic", "sinif": "Support", "can": 3700, "menzil": "Long", "hiz": "Fast", "yil": 2025}, {"ad": "Janet", "nadir": "Mythic", "sinif": "Marksman", "can": 3400, "menzil": "Normal", "hiz": "Normal", "yil": 2022}, {"ad": "Jessie", "nadir": "Super Rare", "sinif": "Controller", "can": 3300, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "Juju", "nadir": "Mythic", "sinif": "Artillery", "can": 3500, "menzil": "Normal", "hiz": "Normal", "yil": 2024}, {"ad": "Kaze", "nadir": "Ultra Legendary", "sinif": "Assassin", "can": 4100, "menzil": "Short", "hiz": "Very Fast", "yil": 2025}, {"ad": "Kenji", "nadir": "Legendary", "sinif": "Assassin", "can": 4000, "menzil": "Short", "hiz": "Very Fast", "yil": 2024}, {"ad": "Kit", "nadir": "Legendary", "sinif": "Support", "can": 3100, "menzil": "Short", "hiz": "Very Fast", "yil": 2023}, {"ad": "Larry & Lawrie", "nadir": "Epic", "sinif": "Artillery", "can": 3000, "menzil": "Long", "hiz": "Fast", "yil": 2024}, {"ad": "Leon", "nadir": "Legendary", "sinif": "Assassin", "can": 3300, "menzil": "Very Long", "hiz": "Very Fast", "yil": 2018}, {"ad": "Lily", "nadir": "Mythic", "sinif": "Assassin", "can": 4200, "menzil": "Short", "hiz": "Very Fast", "yil": 2024}, {"ad": "Lola", "nadir": "Epic", "sinif": "Damage Dealer", "can": 4000, "menzil": "Long", "hiz": "Normal", "yil": 2021}, {"ad": "Lou", "nadir": "Mythic", "sinif": "Controller", "can": 3500, "menzil": "Very Long", "hiz": "Normal", "yil": 2020}, {"ad": "Lumi", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3500, "menzil": "Long", "hiz": "Normal", "yil": 2025}, {"ad": "Maisie", "nadir": "Epic", "sinif": "Marksman", "can": 4000, "menzil": "Long", "hiz": "Normal", "yil": 2023}, {"ad": "Mandy", "nadir": "Epic", "sinif": "Marksman", "can": 3000, "menzil": "Long", "hiz": "Normal", "yil": 2022}, {"ad": "Max", "nadir": "Mythic", "sinif": "Support", "can": 3500, "menzil": "Long", "hiz": "Very Fast", "yil": 2019}, {"ad": "Meeple", "nadir": "Epic", "sinif": "Controller", "can": 3300, "menzil": "Long", "hiz": "Normal", "yil": 2025}, {"ad": "Meg", "nadir": "Legendary", "sinif": "Tank", "can": 2400, "menzil": "Long", "hiz": "Very Fast", "yil": 2021}, {"ad": "Melodie", "nadir": "Mythic", "sinif": "Assassin", "can": 4000, "menzil": "Long", "hiz": "Normal", "yil": 2024}, {"ad": "Mico", "nadir": "Mythic", "sinif": "Assassin", "can": 3500, "menzil": "Normal", "hiz": "Very Fast", "yil": 2023}, {"ad": "Mina", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3600, "menzil": "Long", "hiz": "Fast", "yil": 2025}, {"ad": "Moe", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3600, "menzil": "Long", "hiz": "Fast", "yil": 2024}, {"ad": "Mortis", "nadir": "Mythic", "sinif": "Assassin", "can": 4000, "menzil": "Short", "hiz": "Very Fast", "yil": 2017}, {"ad": "Mr. P", "nadir": "Mythic", "sinif": "Controller", "can": 3700, "menzil": "Long", "hiz": "Normal", "yil": 2020}, {"ad": "Najia", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3400, "menzil": "Normal", "hiz": "Fast", "yil": 2026}, {"ad": "Nani", "nadir": "Epic", "sinif": "Marksman", "can": 2500, "menzil": "Long", "hiz": "Normal", "yil": 2020}, {"ad": "Nita", "nadir": "Rare", "sinif": "Damage Dealer", "can": 4200, "menzil": "Normal", "hiz": "Normal", "yil": 2017}, {"ad": "Nori", "nadir": "Legendary", "sinif": "Assassin", "can": 3500, "menzil": "Very Long", "hiz": "Very Fast", "yil": 2026}, {"ad": "Ollie", "nadir": "Mythic", "sinif": "Tank", "can": 5400, "menzil": "Normal", "hiz": "Fast", "yil": 2025}, {"ad": "Otis", "nadir": "Mythic", "sinif": "Controller", "can": 3600, "menzil": "Long", "hiz": "Normal", "yil": 2022}, {"ad": "Pam", "nadir": "Epic", "sinif": "Support", "can": 5000, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "Pearl", "nadir": "Epic", "sinif": "Damage Dealer", "can": 4300, "menzil": "Long", "hiz": "Normal", "yil": 2023}, {"ad": "Penny", "nadir": "Super Rare", "sinif": "Controller", "can": 3500, "menzil": "Long", "hiz": "Normal", "yil": 2018}, {"ad": "Pierce", "nadir": "Legendary", "sinif": "Marksman", "can": 3000, "menzil": "Very Long", "hiz": "Normal", "yil": 2025}, {"ad": "Piper", "nadir": "Epic", "sinif": "Marksman", "can": 2800, "menzil": "Very Long", "hiz": "Normal", "yil": 2017}, {"ad": "Poco", "nadir": "Rare", "sinif": "Support", "can": 4000, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "R-T", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 4100, "menzil": "Very Long", "hiz": "Normal", "yil": 2023}, {"ad": "Rey", "nadir": "Mythic", "sinif": "Marksman", "can": 3500, "menzil": "Very Long", "hiz": "Normal", "yil": 2026}, {"ad": "Rico", "nadir": "Super Rare", "sinif": "Damage Dealer", "can": 3000, "menzil": "Very Long", "hiz": "Normal", "yil": 2017}, {"ad": "Rosa", "nadir": "Rare", "sinif": "Tank", "can": 5400, "menzil": "Short", "hiz": "Fast", "yil": 2019}, {"ad": "Ruby", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3300, "menzil": "Very Long", "hiz": "Normal", "yil": 2026}, {"ad": "Ruffs", "nadir": "Mythic", "sinif": "Support", "can": 3000, "menzil": "Long", "hiz": "Normal", "yil": 2021}, {"ad": "Sam", "nadir": "Epic", "sinif": "Assassin", "can": 5700, "menzil": "Short", "hiz": "Fast", "yil": 2022}, {"ad": "Sandy", "nadir": "Legendary", "sinif": "Controller", "can": 4100, "menzil": "Normal", "hiz": "Fast", "yil": 2019}, {"ad": "Shade", "nadir": "Epic", "sinif": "Assassin", "can": 3400, "menzil": "Short", "hiz": "Very Fast", "yil": 2024}, {"ad": "Shelly", "nadir": "Starting Brawler", "sinif": "Damage Dealer", "can": 3900, "menzil": "Long", "hiz": "Fast", "yil": 2017}, {"ad": "Sirius", "nadir": "Ultra Legendary", "sinif": "Controller", "can": 3400, "menzil": "Long", "hiz": "Normal", "yil": 2026}, {"ad": "Spike", "nadir": "Legendary", "sinif": "Damage Dealer", "can": 3000, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "Sprout", "nadir": "Mythic", "sinif": "Artillery", "can": 3200, "menzil": "Normal", "hiz": "Normal", "yil": 2020}, {"ad": "Squeak", "nadir": "Mythic", "sinif": "Controller", "can": 3800, "menzil": "Long", "hiz": "Normal", "yil": 2021}, {"ad": "Starr Nova", "nadir": "Mythic", "sinif": "Assassin", "can": 3700, "menzil": "Normal", "hiz": "Very Fast", "yil": 2026}, {"ad": "Stu", "nadir": "Epic", "sinif": "Assassin", "can": 3500, "menzil": "Long", "hiz": "Normal", "yil": 2021}, {"ad": "Surge", "nadir": "Legendary", "sinif": "Damage Dealer", "can": 3300, "menzil": "Normal", "hiz": "Normal", "yil": 2020}, {"ad": "Tara", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3300, "menzil": "Long", "hiz": "Normal", "yil": 2017}, {"ad": "Thunder Frogs", "nadir": "Legendary", "sinif": "Artillery", "can": 3500, "menzil": "Long", "hiz": "Normal", "yil": 2026}, {"ad": "Tick", "nadir": "Super Rare", "sinif": "Artillery", "can": 2400, "menzil": "Long", "hiz": "Normal", "yil": 2019}, {"ad": "Trunk", "nadir": "Epic", "sinif": "Tank", "can": 5200, "menzil": "Short", "hiz": "Fast", "yil": 2025}, {"ad": "Vince", "nadir": "Mythic", "sinif": "Damage Dealer", "can": 3400, "menzil": "Long", "hiz": "Normal", "yil": 2026}, {"ad": "Wendy", "nadir": "Mythic", "sinif": "Support", "can": 2500, "menzil": "Long", "hiz": "Fast", "yil": 2026}, {"ad": "Willow", "nadir": "Mythic", "sinif": "Controller", "can": 3600, "menzil": "Long", "hiz": "Normal", "yil": 2023}, {"ad": "Ziggy", "nadir": "Mythic", "sinif": "Controller", "can": 3200, "menzil": "Long", "hiz": "Fast", "yil": 2025}];
+const NADIR = ['Starting Brawler','Rare','Super Rare','Epic','Mythic','Legendary','Ultra Legendary'];
+const NADIR_TR = {'Starting Brawler':'Başlan­gıç','Rare':'Nadir','Super Rare':'Süper Nadir','Epic':'Epik','Mythic':'Mitik','Legendary':'Efsanevi','Ultra Legendary':'Ultra Efsanevi'};
+const NADIR_RENK = {'Starting Brawler':'#8fd3ff','Rare':'#2ed259','Super Rare':'#1d8cff','Epic':'#c335f2','Mythic':'#ff2d3c','Legendary':'#ffd21f','Ultra Legendary':'#ff7ad9'};
+const SINIF_TR = {'Damage Dealer':'Hasar Verici','Tank':'Tank','Marksman':'Nişancı','Assassin':'Suikastçı','Artillery':'Topçu','Controller':'Kontrolcü','Support':'Destek'};
+const MENZIL = ['Short','Normal','Long','Very Long'], MENZIL_TR = ['Kısa','Orta','Uzun','Çok Uzun'];
+const HIZ = ['Very Slow','Slow','Normal','Fast','Very Fast'], HIZ_TR = ['Çok Yavaş','Yavaş','Normal','Hızlı','Çok Hızlı'];
+// [değer, gösterim, sıralı mı]
+const SUTUN = [
+  [b => NADIR.indexOf(b.nadir), b => NADIR_TR[b.nadir], true],
+  [b => b.sinif, b => SINIF_TR[b.sinif], false],
+  [b => b.can, b => b.can, true],
+  [b => MENZIL.indexOf(b.menzil), b => MENZIL_TR[MENZIL.indexOf(b.menzil)], true],
+  [b => HIZ.indexOf(b.hiz), b => HIZ_TR[HIZ.indexOf(b.hiz)], true],
+  [b => b.yil, b => b.yil, true],
+];
+const sade = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+const $ = s => document.querySelector(s);
+const oku = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v } catch { return v } };
+const yaz = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+// Türkiye saatine göre gün no; aynı günde herkese aynı brawler, ardışık günler karışık
+const gunNo = () => Math.floor((Date.now() + 3 * 3600e3) / 864e5);
+const gunlukIndeks = g => { let h = Math.imul(g, 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822507) >>> 0; h ^= h >>> 13; return (h >>> 0) % B.length };
+
+let mod = oku('bk-mod', 'gunluk'), hedef, tahminler, bitti;
+
+function durumYukle() {
+  if (mod === 'gunluk') {
+    const d = oku('bk-gun', {});
+    hedef = gunlukIndeks(gunNo());
+    tahminler = d.gun === gunNo() ? d.tahmin : [];
+  } else {
+    const d = oku('bk-sinirsiz', null);
+    hedef = d ? d.hedef : Math.floor(Math.random() * B.length);
+    tahminler = d ? d.tahmin : [];
+  }
+  bitti = tahminler.includes(hedef);
+}
+function durumKaydet() {
+  if (mod === 'gunluk') yaz('bk-gun', { gun: gunNo(), tahmin: tahminler });
+  else yaz('bk-sinirsiz', { hedef, tahmin: tahminler });
+}
+
+function avatar(b) {
+  const harf = b.ad.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase();
+  return `<span class="av" style="background:${NADIR_RENK[b.nadir]}">${harf}</span>`;
+}
+
+function satirCiz(i, animasyon) {
+  const t = B[i], h = B[hedef];
+  const el = document.createElement('div');
+  el.className = 'satir';
+  let html = `<div class="hucre ad" style="background:${NADIR_RENK[t.nadir]}">${t.ad}</div>`;
+  SUTUN.forEach(([deger, goster, sirali], k) => {
+    const a = deger(t), b = deger(h), esit = a === b;
+    const ok = !esit && sirali ? `<span class="ok">${b > a ? '⬆' : '⬇'}</span>` : '';
+    html += `<div class="hucre ${esit ? 'dogru' : 'yanlis'}" style="animation-delay:${animasyon ? (k + 1) * 0.25 : 0}s">${ok}<span>${goster(t)}</span></div>`;
+  });
+  el.innerHTML = html;
+  if (!animasyon) el.querySelectorAll('.hucre').forEach(h => h.style.animation = 'none');
+  $('#satirlar').prepend(el);
+}
+
+function ciz() {
+  document.querySelectorAll('.modlar button').forEach(b => b.classList.toggle('secili', b.dataset.mod === mod));
+  $('#satirlar').innerHTML = '';
+  tahminler.forEach(i => satirCiz(i, false));
+  $('#tahminKutu').hidden = bitti;
+  bilgiYaz();
+  sonucCiz();
+}
+const bilgiYaz = () => $('#bilgi').textContent = (mod === 'gunluk' ? "Bugünün brawler'ı" : 'Sınırsız mod') + ` · ${tahminler.length} tahmin`;
+
+function sonucCiz() {
+  const s = $('#sonuc');
+  if (!bitti) { s.hidden = true; return }
+  const h = B[hedef], ist = oku('bk-istat', { oyun: 0, top: 0, seri: 0, enSeri: 0, sonGun: null });
+  s.hidden = false;
+  s.innerHTML = `<h2>BULDUN! 🎉</h2>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Lilita One';font-size:24px">${avatar(h)} ${h.ad}</div>
+    <p style="margin:8px 0 0;font-weight:800">${tahminler.length} tahminde buldun${tahminler.length === 1 ? ' — tek atış! 🔥' : ''}</p>
+    <div class="istat">
+      <div><b>${ist.oyun}</b><span>Oyun</span></div>
+      <div><b>${ist.oyun ? (ist.top / ist.oyun).toFixed(1) : '-'}</b><span>Ort. tahmin</span></div>
+      <div><b>${ist.seri}</b><span>Günlük seri</span></div>
+      <div><b>${ist.enSeri}</b><span>En iyi seri</span></div>
+    </div>
+    ${mod === 'gunluk' ? `<p style="font-weight:700;opacity:.85">Yeni brawler yarın! Beklerken <b>Sınırsız</b>'da oyna.</p>
+      <button class="dugme" id="paylas">📋 Sonucu kopyala</button>`
+      : `<button class="dugme" id="yeni">🔄 Yeni brawler</button>`}`;
+  $('#yeni')?.addEventListener('click', () => { localStorage.removeItem('bk-sinirsiz'); durumYukle(); ciz(); $('#giris').focus() });
+  $('#paylas')?.addEventListener('click', e => {
+    const kare = tahminler.slice().reverse().map(i => SUTUN.map(([d]) => d(B[i]) === d(h) ? '🟩' : '🟥').join('')).join('\n');
+    navigator.clipboard.writeText(`Brawler Kim? 📅 ${new Date().toLocaleDateString('tr')}\n${tahminler.length} tahminde buldum!\n${kare}`);
+    e.target.textContent = '✅ Kopyalandı';
+  });
+}
+
+function istatGuncelle() {
+  const ist = oku('bk-istat', { oyun: 0, top: 0, seri: 0, enSeri: 0, sonGun: null });
+  ist.oyun++; ist.top += tahminler.length;
+  if (mod === 'gunluk') {
+    ist.seri = ist.sonGun === gunNo() - 1 ? ist.seri + 1 : 1;
+    ist.sonGun = gunNo(); ist.enSeri = Math.max(ist.enSeri, ist.seri);
+  }
+  yaz('bk-istat', ist);
+}
+
+function konfeti() {
+  const e = ['⭐', '💎', '🏆', '💥', '🎉', '💛'];
+  for (let i = 0; i < 40; i++) {
+    const k = document.createElement('div');
+    k.className = 'konfeti'; k.textContent = e[i % e.length];
+    k.style.left = Math.random() * 100 + 'vw';
+    k.style.animationDuration = 2 + Math.random() * 2 + 's';
+    k.style.animationDelay = Math.random() * .6 + 's';
+    document.body.append(k); setTimeout(() => k.remove(), 5000);
+  }
+}
+
+function tahminEt(i) {
+  if (bitti || tahminler.includes(i)) return;
+  tahminler.push(i); durumKaydet();
+  satirCiz(i, true);
+  $('#giris').value = ''; oneriKapat(); bilgiYaz();
+  if (i === hedef) {
+    bitti = true; istatGuncelle();
+    setTimeout(() => { $('#tahminKutu').hidden = true; sonucCiz(); konfeti() }, 1900);
+  }
+}
+
+// öneri listesi: önce baştan eşleşenler, sonra içinde geçenler
+let secenek = [], aktif = 0;
+function oneriAc() {
+  const q = sade($('#giris').value);
+  if (!q) return oneriKapat();
+  const kalan = B.map((b, i) => i).filter(i => !tahminler.includes(i));
+  secenek = kalan.filter(i => sade(B[i].ad).startsWith(q))
+    .concat(kalan.filter(i => !sade(B[i].ad).startsWith(q) && sade(B[i].ad).includes(q)));
+  aktif = 0;
+  const o = $('#oneri');
+  o.innerHTML = secenek.map((i, k) => `<div data-i="${i}" class="${k ? '' : 'aktif'}">${avatar(B[i])}${B[i].ad}</div>`).join('') || '<div style="opacity:.6;cursor:default">Bulunamadı</div>';
+  o.style.display = 'block';
+}
+function oneriKapat() { $('#oneri').style.display = 'none'; secenek = [] }
+$('#giris').addEventListener('input', oneriAc);
+$('#giris').addEventListener('keydown', e => {
+  if (!secenek.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    aktif = (aktif + (e.key === 'ArrowDown' ? 1 : -1) + secenek.length) % secenek.length;
+    [...$('#oneri').children].forEach((c, k) => c.classList.toggle('aktif', k === aktif));
+    $('#oneri').children[aktif].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter') tahminEt(secenek[aktif]);
+  else if (e.key === 'Escape') oneriKapat();
+});
+// pointerdown odak kaybını önler, seçim click'te (telefonda kaydırırken yanlış seçmesin)
+$('#oneri').addEventListener('pointerdown', e => e.preventDefault());
+$('#oneri').addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (d) tahminEt(+d.dataset.i) });
+document.addEventListener('click', e => { if (!e.target.closest('.ara')) oneriKapat() });
+
+document.querySelectorAll('.modlar button').forEach(b => b.addEventListener('click', () => {
+  mod = b.dataset.mod; yaz('bk-mod', mod); durumYukle(); ciz();
+}));
+
+durumYukle(); ciz();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
