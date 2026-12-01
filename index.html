@@ -13,8 +13,14 @@
 :root{--mavi:#1b2a6b;--sari:#ffcf26;--yesil:#3ccf4e;--turuncu:#f5971d;--kirmizi:#e8414b;--kart:#22348a}
 *{box-sizing:border-box}
 html{background:#0f1640}
-body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;color:#fff;
- background:radial-gradient(circle at 50% -10%,#3a5bd9 0,var(--mavi) 55%,#0f1640 100%) fixed}
+body{margin:0;min-height:100vh;overflow-x:hidden;font-family:Nunito,system-ui,sans-serif;color:#fff;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23fff' fill-opacity='.06'%3E%3Cg transform='rotate(-18 34 36)'%3E%3Cellipse cx='34' cy='42' rx='10' ry='8.5'/%3E%3Ccircle cx='22' cy='29' r='4.5'/%3E%3Ccircle cx='30' cy='23' r='4.5'/%3E%3Ccircle cx='39' cy='23' r='4.5'/%3E%3Ccircle cx='46' cy='30' r='4.5'/%3E%3C/g%3E%3Cpath transform='rotate(14 104 98)' d='M104 82l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5-9.4-5-9.4 5 1.8-10.5-7.7-7.5 10.6-1.5z'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(circle at 50% -10%,#3a5bd9 0,var(--mavi) 55%,#0f1640 100%);background-attachment:fixed}
+/* Sticker: emoji ya da yazı, beyaz kesim kenarı (dört yönlü beyaz gölge), eğik; dokunuşu engellemez (İlk Notada ile aynı) */
+.st{position:absolute;z-index:3;pointer-events:none;user-select:none;line-height:1;font-size:var(--b,2.2rem);rotate:var(--r,-8deg);
+ filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,30,.35))}
+.etk{display:inline-block;padding:5px 11px;border-radius:12px;background:#ff5fa2;color:#fff;font:900 12px/1.2 Nunito,sans-serif;white-space:nowrap}
+.kediNot{margin:4px 0 0;font-weight:800;font-size:14px;opacity:.9}
 .sayfa{max-width:800px;margin:0 auto;position:relative;padding:16px 10px 60px}
 #sesDug{position:absolute;top:10px;right:10px;padding:3px 8px}
 h1{font-family:'Lilita One',sans-serif;font-weight:400;text-align:center;font-size:44px;margin:8px 0 2px;
@@ -27,7 +33,7 @@ h1{font-family:'Lilita One',sans-serif;font-weight:400;text-align:center;font-si
 .modlar button.secili{background:var(--sari)}
 #zorDug.acik{background:var(--turuncu);color:#fff;-webkit-text-stroke:.6px #000;paint-order:stroke fill}
 .modlar button:active,.dugme:active,.kucuk:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
-.kutu{background:var(--kart);border:3px solid #000;border-radius:16px;padding:14px;box-shadow:0 5px 0 #000;margin-bottom:14px}
+.kutu{position:relative;background:var(--kart);border:3px solid #000;border-radius:16px;padding:14px;box-shadow:0 5px 0 #000;margin-bottom:14px}
 .ara{position:relative}
 #giris{width:100%;font:800 18px Nunito,sans-serif;padding:12px 14px;border:3px solid #000;border-radius:12px;outline:none}
 #oneri{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;color:#111;border:3px solid #000;border-radius:12px;
@@ -111,7 +117,9 @@ dialog .kapat{position:absolute;top:8px;right:8px}
 .kol .yok{opacity:.7}
 .kol b{position:absolute;top:2px;right:2px;background:var(--sari);color:#111;border:2px solid #000;border-radius:99px;font-size:10px;padding:0 4px}
 .ev{display:block;width:max-content;margin:0 auto 4px;color:#fff;font-weight:800;text-decoration:none;opacity:.8;font-size:14px}
-.konfeti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:dus linear forwards;z-index:9}
+.konfeti{position:fixed;top:-20px;font-size:26px;pointer-events:none;animation:dus linear forwards;z-index:9;
+ filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
+@media (prefers-reduced-motion:reduce){.konfeti{display:none}.hucre{animation:none}}
 @keyframes dus{to{transform:translateY(110vh) rotate(540deg)}}
 </style>
 </head>
@@ -131,6 +139,9 @@ dialog .kapat{position:absolute;top:8px;right:8px}
     <button class="kucuk" id="sesDug" aria-label="Ses"></button>
   </div>
   <div class="kutu" id="tahminKutu">
+    <span class="st etk" aria-hidden="true" style="--r:-4deg;top:-13px;left:14px">neredeyse Dr. 🩺</span>
+    <span class="st" aria-hidden="true" style="--b:2.5rem;--r:12deg;top:-24px;right:-8px">🐱</span>
+    <span class="st" aria-hidden="true" style="--b:1.7rem;--r:-16deg;bottom:-14px;left:-8px">🐾</span>
     <div class="ara">
       <input id="giris" placeholder="Brawler adı yaz…" autocomplete="off" spellcheck="false">
       <div id="oneri"></div>
@@ -150,6 +161,8 @@ dialog .kapat{position:absolute;top:8px;right:8px}
   <p class="renkler"><span><i style="background:var(--yesil)"></i>Doğru</span><span><i style="background:var(--turuncu)"></i>Yakın</span><span><i style="background:var(--kirmizi)"></i>Yanlış</span>
     <span id="okAciklama"></span></p>
   <div class="kutu aciklama">
+    <span class="st" aria-hidden="true" style="--b:1.8rem;--r:14deg;top:-16px;right:-6px">🌸</span>
+    <span class="st" aria-hidden="true" style="--b:1.6rem;--r:-12deg;bottom:-12px;right:26px">🦴</span>
     <h3>Sütunlar ne demek?</h3>
     <dl>
       <dt>Nadirlik</dt><dd>Başlangıç → Nadir → Süper Nadir → Epik → Mitik → Efsanevi → Ultra Efsanevi (YUKARI = daha nadir)</dd>
@@ -175,6 +188,7 @@ const SINIF_TR = {'Damage Dealer':'Hasar Verici','Tank':'Tank','Marksman':'Nişa
 const HIZ = ['Very Slow','Slow','Normal','Fast','Very Fast'], HIZ_TR = ['Çok Yavaş','Yavaş','Normal','Hızlı','Çok Hızlı'];
 const SAYI = n => n.toLocaleString('tr', { maximumFractionDigits: 2 });
 const MAX_ZOR = 8, IPUCU_ESIK = [5, 8];
+const KEDILER = ['Pati', 'Tilki', 'Melek', 'Karabiber', 'Mocha', 'Mişa'];  // kız arkadaşının kedileri (İlk Notada ile aynı)
 // yakin: |fark| bu kadarsa turuncu; cift: |fark| bundan büyükse iki ok. Menzil kareyle karşılaştırılır (wiki'nin Kısa/Uzun etiketleri birbirine giriyor)
 const SUTUN = [
   { bas: 'Nadirlik', deger: b => NADIR.indexOf(b.nadir), goster: b => NADIR_TR[b.nadir], sirali: true, cift: 2 },
@@ -296,10 +310,14 @@ function sonucCiz() {
   if (!bitti) { s.hidden = true; return }
   const h = B[hedef], n = tahminler.length, ist = istatOku(ek());
   s.hidden = false;
-  s.innerHTML = `<h2>${kaybetti ? 'BULAMADIN 😢' : 'BULDUN! 🎉'}</h2>
+  s.innerHTML = `<span class="st" aria-hidden="true" style="--b:2.4rem;--r:12deg;top:-20px;right:-8px">${kaybetti ? '😿' : '🏆'}</span>
+    <span class="st" aria-hidden="true" style="--b:1.7rem;--r:-14deg;top:38%;left:-10px">💖</span>
+    <span class="st" aria-hidden="true" style="--b:1.6rem;--r:16deg;bottom:-12px;left:22px">🐾</span>
+    <h2>${kaybetti ? 'BULAMADIN 😢' : 'BULDUN! 🎉'}</h2>
     <img class="portre" src="${resim(h)}" alt="" style="background:${NADIR_RENK[h.nadir]}">
     <div style="font-family:'Lilita One';font-size:28px;margin-top:6px">${h.ad}</div>
     <p style="margin:8px 0 0;font-weight:800">${kaybetti ? `${MAX_ZOR} hakkın bitti, gizli brawler buydu.` : `${n} tahminde buldun${n === 1 ? ' — tek atış! 🔥' : ''}`}${zor ? ' · 🔥 Zor' : ''}</p>
+    <p class="kediNot">${KEDILER[(hedef + n) % KEDILER.length]} ${kaybetti ? 'de bilemedi 😿' : 'onayladı 🐾'}</p>
     ${istatHtml(ist, kaybetti ? 'x' : n)}
     ${mod === 'gunluk' ? `<p id="sayac"></p><p style="font-weight:700;opacity:.85;margin-top:0">Beklerken <b>Sınırsız</b>'da oyna.</p>
       <button class="dugme" id="paylas">📋 Sonucu kopyala</button>`
@@ -379,7 +397,7 @@ const uzgun = () => [392, 330, 262].forEach((f, i) => nota(f, i * .22, .32, 'tri
 $('#sesDug').addEventListener('click', () => { ses = !ses; yaz('bk-ses', ses); ciz() });
 
 function konfeti() {
-  const e = ['⭐', '💎', '🏆', '💥', '🎉', '💛'];
+  const e = ['⭐', '💎', '🏆', '🐾', '🐱', '💖', '🩺', '🌸'];
   for (let i = 0; i < 40; i++) {
     const k = document.createElement('div');
     k.className = 'konfeti'; k.textContent = e[i % e.length];
